@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BACF TikTok Downloader</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+/* ══════════════════════════════════════════════
+   BACF TIKTOK DOWNLOADER
+   Aesthetic: TikTok Neon × Liquid Dark
+   Hot pink + electric cyan + void black
+   UNFORGETTABLE: Liquid gradient hero + 
+   animated TikTok logo pulse
+══════════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:#02000a;
+  --deep:#06010f;
+  --card:#0c0618;
+  --layer:#110924;
+  --surface:#17102e;
+  --rim:rgba(255,255,255,.06);
+  --rim2:rgba(254,44,85,.2);
+  --rim3:rgba(37,244,238,.2);
+
+  --pink:#fe2c55;
+  --pink2:#ff1040;
+  --pink3:rgba(254,44,85,.1);
+  --cyan:#25f4ee;
+  --cyan2:#00d4cf;
+  --cyan3:rgba(37,244,238,.08);
+  --white:#fffef0;
+
+  --t1:#f0eeff;
+  --t2:#7a6d9a;
+  --t3:#3d3560;
+
+  --head:'Syne',sans-serif;
+  --body:'DM Sans',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);
+  background:var(--bg);
+  color:var(--t1);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── BACKGROUND ART ── */
+.bg-art{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-art::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(254,44,85,.12) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 40% at 100% 100%, rgba(37,244,238,.07) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 60% at 0% 80%, rgba(254,44,85,.05) 0%,transparent 60%);
+}
+/* Floating orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;animation:orbFloat var(--d,14s) ease-in-out infinite alternate}
+.o1{width:350px;height:350px;background:rgba(254,44,85,.12);top:-100px;right:-50px;--d:18s}
+.o2{width:300px;height:300px;background:rgba(37,244,238,.07);bottom:0;left:-80px;--d:13s}
+.o3{width:200px;height:200px;background:rgba(254,44,85,.06);top:45%;left:40%;--d:22s}
+@keyframes orbFloat{from{transform:translate(0,0) scale(1)}to{transform:translate(25px,20px) scale(1.06)}}
+
+/* Grid lines */
+.grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(254,44,85,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(254,44,85,.025) 1px,transparent 1px);
+  background-size:42px 42px;
+}
+
+/* ── NAV ── */
+.nav{
+  position:sticky;top:0;z-index:200;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;
+  background:rgba(2,0,10,.92);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--rim);
+}
+.nav-brand{display:flex;align-items:center;gap:10px}
+.nav-logo{
+  width:34px;height:34px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--pink),var(--pink2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;font-weight:900;color:#fff;
+  box-shadow:0 0 16px rgba(254,44,85,.4);
+  animation:logoPulse 3s ease-in-out infinite;
+}
+@keyframes logoPulse{0%,100%{box-shadow:0 0 16px rgba(254,44,85,.4)}50%{box-shadow:0 0 28px rgba(254,44,85,.7),0 0 50px rgba(254,44,85,.2)}}
+.nav-title{font-family:var(--head);font-size:.9rem;font-weight:800;color:var(--t1);letter-spacing:.5px}
+.nav-title span{color:var(--pink)}
+.nav-badge{
+  font-family:var(--mono);font-size:.62rem;font-weight:700;
+  padding:4px 10px;border-radius:8px;letter-spacing:1px;
+  background:rgba(254,44,85,.1);border:1px solid var(--rim2);color:var(--pink);
+}
+
+/* ── HERO ── */
+.hero{
+  position:relative;z-index:1;
+  text-align:center;padding:60px 20px 44px;
+  overflow:hidden;
+}
+
+/* Liquid TikTok logo bg art */
+.hero-logo-bg{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);
+  font-size:18rem;opacity:.04;pointer-events:none;line-height:1;
+  animation:bgRotate 20s linear infinite;
+  user-select:none;
+}
+@keyframes bgRotate{from{transform:translate(-50%,-60%) rotate(0deg)}to{transform:translate(-50%,-60%) rotate(360deg)}}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;
+  background:rgba(37,244,238,.08);border:1px solid var(--rim3);
+  padding:5px 16px;border-radius:20px;
+}
+.hero-eyebrow-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 8px var(--cyan);
+  animation:cBlink 1.8s ease-in-out infinite;
+}
+@keyframes cBlink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero-eyebrow span{font-family:var(--mono);font-size:.67rem;font-weight:700;color:var(--cyan);letter-spacing:1.5px;text-transform:uppercase}
+
+.hero-title{
+  font-family:var(--head);
+  font-size:clamp(2.5rem,8vw,4.5rem);
+  font-weight:900;line-height:.95;
+  margin-bottom:14px;letter-spacing:-1px;
+}
+.hero-title .word-tt{
+  background:linear-gradient(135deg,var(--pink),#ff6b8a);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-title .word-dl{
+  color:var(--white);
+}
+.hero-title .word-bacf{
+  font-size:.45em;letter-spacing:3px;display:block;
+  background:linear-gradient(90deg,var(--cyan),var(--cyan2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-top:4px;
+}
+
+.hero-sub{
+  font-size:.9rem;color:var(--t2);max-width:400px;
+  margin:0 auto 36px;line-height:1.7;
+}
+
+/* ── INPUT AREA ── */
+.input-section{
+  position:relative;z-index:1;
+  max-width:560px;margin:0 auto;padding:0 18px;
+}
+.input-card{
+  background:var(--card);border:1px solid var(--rim);
+  border-radius:24px;padding:28px;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+  position:relative;overflow:hidden;
+}
+.input-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--pink),var(--cyan),var(--pink));
+  background-size:200% 100%;
+  animation:shimmerLine 3s linear infinite;
+}
+@keyframes shimmerLine{from{background-position:0 0}to{background-position:200% 0}}
+
+.input-label{
+  font-family:var(--mono);font-size:.65rem;font-weight:700;
+  color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;
+  margin-bottom:10px;display:flex;align-items:center;gap:6px;
+}
+.input-label::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--pink);flex-shrink:0}
+
+.url-input{
+  width:100%;padding:15px 18px;
+  background:rgba(255,255,255,.04);
+  border:1.5px solid var(--rim);border-radius:14px;
+  color:var(--t1);font-family:var(--body);font-size:.92rem;
+  outline:none;transition:.3s;
+}
+.url-input::placeholder{color:var(--t3)}
+.url-input:focus{
+  border-color:rgba(254,44,85,.5);
+  background:rgba(254,44,85,.04);
+  box-shadow:0 0 0 3px rgba(254,44,85,.08);
+}
+
+.dl-btn{
+  width:100%;margin-top:14px;padding:16px;
+  border-radius:14px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--pink),var(--pink2));
+  color:#fff;font-family:var(--head);font-size:.95rem;font-weight:800;
+  letter-spacing:1px;text-transform:uppercase;transition:.3s;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 6px 24px rgba(254,44,85,.4);
+  position:relative;overflow:hidden;
+}
+.dl-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--cyan2),var(--pink));
+  opacity:0;transition:.3s;
+}
+.dl-btn:hover::before{opacity:.3}
+.dl-btn:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(254,44,85,.55)}
+.dl-btn:active{transform:translateY(0)}
+.dl-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.dl-btn span,.dl-btn .ico{position:relative;z-index:1}
+
+/* ── LOADING ── */
+.loading-wrap{
+  display:none;text-align:center;padding:40px 20px;
+  position:relative;z-index:1;
+}
+.loading-ring{
+  width:60px;height:60px;border-radius:50%;margin:0 auto 16px;
+  border:3px solid rgba(254,44,85,.2);border-top-color:var(--pink);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-txt{font-family:var(--mono);font-size:.72rem;font-weight:700;color:var(--cyan);letter-spacing:2px;text-transform:uppercase;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* ── RESULT CARD ── */
+.result-wrap{
+  position:relative;z-index:1;
+  max-width:560px;margin:20px auto 0;padding:0 18px;
+  display:none;
+}
+
+.result-card{
+  background:var(--card);border:1px solid var(--rim);
+  border-radius:24px;overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.6);
+  animation:resultReveal .5s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes resultReveal{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.result-video-wrap{position:relative}
+.result-video{
+  width:100%;max-height:420px;object-fit:cover;
+  display:block;background:#000;
+}
+.video-overlay-badge{
+  position:absolute;top:12px;left:12px;
+  background:rgba(0,0,0,.75);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.1);
+  padding:5px 12px;border-radius:20px;
+  font-family:var(--mono);font-size:.65rem;font-weight:700;color:var(--cyan);
+  letter-spacing:1px;
+}
+
+.result-body{padding:20px}
+
+/* Author */
+.author-row{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;
+  background:rgba(255,255,255,.03);border:1px solid var(--rim);
+  border-radius:14px;margin-bottom:16px;
+}
+.author-av{
+  width:46px;height:46px;border-radius:50%;object-fit:cover;flex-shrink:0;
+  border:2px solid var(--pink);box-shadow:0 0 12px rgba(254,44,85,.3);
+}
+.author-name{font-weight:700;font-size:.9rem;color:var(--t1)}
+.author-handle{font-family:var(--mono);font-size:.7rem;color:var(--pink);margin-top:2px}
+
+/* Stats grid */
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;
+}
+.stat-box{
+  background:rgba(255,255,255,.03);border:1px solid var(--rim);
+  border-radius:11px;padding:10px 6px;text-align:center;
+  transition:.2s;
+}
+.stat-box:hover{border-color:var(--rim2);background:rgba(254,44,85,.05)}
+.stat-ico{font-size:.9rem;display:block;margin-bottom:5px}
+.stat-val{font-family:var(--mono);font-size:.72rem;font-weight:700;color:var(--t1)}
+
+/* Hashtags box */
+.hashtag-box{
+  background:rgba(37,244,238,.04);border:1px solid rgba(37,244,238,.15);
+  border-radius:13px;padding:14px;margin-bottom:14px;
+}
+.ht-label{font-family:var(--mono);font-size:.62rem;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.ht-label::before{content:'#';font-size:.9rem}
+.ht-tags{font-size:.78rem;color:var(--t2);line-height:1.8;word-break:break-word}
+.ht-tags .tag{color:var(--cyan);font-weight:600;margin-right:4px;cursor:pointer;transition:.15s}
+.ht-tags .tag:hover{color:#fff}
+.copy-ht-btn{
+  width:100%;margin-top:10px;padding:9px;border-radius:9px;border:1px solid rgba(37,244,238,.25);
+  background:rgba(37,244,238,.07);color:var(--cyan);cursor:pointer;
+  font-family:var(--head);font-size:.72rem;font-weight:700;letter-spacing:.5px;
+  text-transform:uppercase;transition:.2s;display:flex;align-items:center;justify-content:center;gap:7px;
+}
+.copy-ht-btn:hover{background:rgba(37,244,238,.15);border-color:var(--cyan)}
+
+/* Download buttons */
+.dl-row{display:flex;flex-direction:column;gap:9px}
+.dl-link{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px;border-radius:13px;text-decoration:none;
+  font-family:var(--head);font-size:.85rem;font-weight:800;
+  letter-spacing:.5px;text-transform:uppercase;transition:.3s;
+}
+.dl-link.video{
+  background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;
+  box-shadow:0 5px 20px rgba(254,44,85,.35);
+}
+.dl-link.video:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(254,44,85,.5)}
+.dl-link.audio{
+  background:rgba(37,244,238,.08);border:1.5px solid rgba(37,244,238,.25);color:var(--cyan);
+}
+.dl-link.audio:hover{background:rgba(37,244,238,.16);border-color:var(--cyan);transform:translateY(-2px)}
+.dl-link.nowm{
+  background:rgba(255,255,255,.05);border:1.5px solid var(--rim);color:var(--t2);
+}
+.dl-link.nowm:hover{background:rgba(255,255,255,.09);color:var(--t1);transform:translateY(-2px)}
+
+/* ── HOW TO USE ── */
+.how-section{
+  position:relative;z-index:1;
+  max-width:560px;margin:52px auto 0;padding:0 18px;
+}
+.section-label{
+  text-align:center;margin-bottom:22px;
+}
+.section-label h2{
+  font-family:var(--head);font-size:1.5rem;font-weight:800;letter-spacing:1px;color:var(--t1);
+}
+.section-label p{font-size:.78rem;color:var(--t2);margin-top:4px}
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{
+  display:flex;align-items:center;gap:14px;
+  background:var(--card);border:1px solid var(--rim);
+  border-radius:14px;padding:14px 16px;
+  transition:.25s;
+}
+.step:hover{border-color:var(--rim2);transform:translateX(4px)}
+.step-num{
+  width:32px;height:32px;border-radius:9px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--pink),var(--pink2));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:.8rem;font-weight:700;color:#fff;
+  box-shadow:0 3px 10px rgba(254,44,85,.3);
+}
+.step-txt{font-size:.82rem;color:var(--t2);line-height:1.5}
+
+/* ── DEVELOPER CARD ── */
+.dev-section{
+  position:relative;z-index:1;
+  max-width:380px;margin:52px auto 0;padding:0 18px;
+}
+.dev-card{
+  background:var(--card);
+  border-radius:28px;overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+  position:relative;
+}
+.dev-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--pink),var(--cyan),var(--pink));
+}
+.dev-card-top{
+  padding:28px 24px 20px;
+  background:linear-gradient(160deg,rgba(254,44,85,.08) 0%,var(--card) 60%);
+  border-bottom:1px solid var(--rim);text-align:center;
+}
+.dev-av-wrap{position:relative;display:inline-block;margin-bottom:14px}
+.dev-av{
+  width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;
+  border:3px solid var(--pink);
+  box-shadow:0 0 0 4px rgba(254,44,85,.2),0 0 24px rgba(254,44,85,.3);
+}
+.dev-av-ring{
+  position:absolute;inset:-6px;border-radius:50%;
+  border:2px dashed rgba(254,44,85,.3);
+  animation:ringRotate 8s linear infinite;
+}
+@keyframes ringRotate{to{transform:rotate(360deg)}}
+.dev-name{font-family:var(--head);font-size:1.15rem;font-weight:900;color:var(--t1);margin-bottom:4px}
+.dev-pos{
+  display:inline-block;font-family:var(--mono);font-size:.65rem;font-weight:700;
+  color:var(--pink);background:rgba(254,44,85,.1);border:1px solid var(--rim2);
+  padding:3px 12px;border-radius:16px;letter-spacing:1px;text-transform:uppercase;
+  margin-bottom:6px;
+}
+.dev-team{font-size:.72rem;color:var(--t2);font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+
+.dev-card-body{padding:18px 22px}
+.dev-info-row{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;
+  background:rgba(255,255,255,.03);border:1px solid var(--rim);
+  border-radius:11px;margin-bottom:8px;
+}
+.dev-info-ico{font-size:.85rem;width:18px;text-align:center;flex-shrink:0}
+.dev-info-txt{font-size:.78rem;font-weight:600;color:var(--t2)}
+.dev-info-txt span{color:var(--t1)}
+
+.dev-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.dev-btn-link{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:11px;border-radius:11px;text-decoration:none;
+  font-family:var(--head);font-size:.75rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.5px;transition:.25s;
+}
+.dev-btn-link.primary{
+  background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;
+  box-shadow:0 4px 14px rgba(254,44,85,.3);
+}
+.dev-btn-link.primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(254,44,85,.5)}
+.dev-btn-link.secondary{
+  background:rgba(37,244,238,.08);border:1.5px solid rgba(37,244,238,.25);color:var(--cyan);
+}
+.dev-btn-link.secondary:hover{background:rgba(37,244,238,.15);border-color:var(--cyan);transform:translateY(-2px)}
+
+/* ── FEATURES ── */
+.features-section{
+  position:relative;z-index:1;
+  max-width:560px;margin:48px auto 0;padding:0 18px;
+}
+.features-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat-card{
+  background:var(--card);border:1px solid var(--rim);
+  border-radius:14px;padding:16px 14px;
+  transition:.25s;
+}
+.feat-card:hover{border-color:var(--rim2);transform:translateY(-3px)}
+.feat-ico{font-size:1.3rem;margin-bottom:8px;display:block}
+.feat-title{font-size:.8rem;font-weight:700;color:var(--t1);margin-bottom:3px}
+.feat-desc{font-size:.7rem;color:var(--t2);line-height:1.5}
+
+/* ── FOOTER ── */
+footer{
+  position:relative;z-index:1;
+  text-align:center;padding:40px 20px 28px;
+  border-top:1px solid var(--rim);margin-top:56px;
+}
+.footer-logo{
+  font-family:var(--head);font-size:1.4rem;font-weight:900;letter-spacing:2px;
+  background:linear-gradient(135deg,var(--pink),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:6px;
+}
+.footer-sub{font-size:.7rem;color:var(--t3);font-family:var(--mono);letter-spacing:1px;margin-bottom:12px}
+.footer-tg{
+  display:inline-flex;align-items:center;gap:7px;
+  color:var(--cyan);text-decoration:none;font-size:.75rem;font-weight:700;
+  transition:.2s;
+}
+.footer-tg:hover{color:#fff}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:24px;left:50%;
+  transform:translateX(-50%) translateY(60px);
+  background:var(--card);border:1px solid var(--rim2);
+  color:var(--t1);padding:10px 22px;border-radius:26px;
+  font-size:.8rem;font-weight:700;z-index:9999;
+  transition:.35s cubic-bezier(.34,1.56,.64,1);
+  pointer-events:none;white-space:nowrap;
+  box-shadow:0 8px 24px rgba(0,0,0,.6);
+  display:flex;align-items:center;gap:8px;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.pink{border-left:3px solid var(--pink)}
+.toast.cyan{border-left:3px solid var(--cyan)}
+
+/* ── UTILS ── */
+.sep{position:relative;z-index:1;height:1px;background:var(--rim);max-width:560px;margin:0 auto}
+
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .features-grid{grid-template-columns:1fr}
+  .nav{padding:0 14px}
+  .dev-btns{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-art">
+  <div class="grid-bg"></div>
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-logo">▶</div>
+    <div>
+      <div class="nav-title">BACF <span>TikTok</span></div>
+    </div>
+  </div>
+  <div class="nav-badge">DOWNLOADER</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-logo-bg">♪</div>
+  <div class="hero-eyebrow">
+    <div class="hero-eyebrow-dot"></div>
+    <span>Bangladesh Anonymous Cyber Force</span>
+  </div>
+  <h1 class="hero-title">
+    <span class="word-tt">TikTok</span>
+    <span class="word-dl"> Downloader</span>
+    <span class="word-bacf">BY BACF</span>
+  </h1>
+  <p class="hero-sub">Watermark ছাড়া TikTok ভিডিও ও অডিও ডাউনলোড করুন। দ্রুত, বিনামূল্যে, সর্বোচ্চ মান।</p>
+</div>
+
+<!-- INPUT AREA -->
+<div class="input-section">
+  <div class="input-card">
+    <div class="input-label">TikTok Video Link</div>
+    <input type="text" id="videoUrl" class="url-input" placeholder="https://www.tiktok.com/@user/video/...">
+    <button id="downloadBtn" class="dl-btn">
+      <span class="ico">▶</span>
+      <span>Download Now</span>
+    </button>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div class="loading-wrap" id="loading">
+  <div class="loading-ring"></div>
+  <div class="loading-txt">Fetching Video...</div>
+</div>
+
+<!-- RESULT -->
+<div class="result-wrap" id="resultWrap">
+  <div class="result-card" id="result"></div>
+</div>
+
+<!-- HOW TO USE -->
+<div class="how-section">
+  <div class="section-label">
+    <h2>HOW TO USE</h2>
+    <p>মাত্র ৩টি সহজ ধাপ</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-txt">TikTok অ্যাপ থেকে ভিডিওর লিংক কপি করুন।</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-txt">উপরের বক্সে লিংকটি পেস্ট করুন।</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-txt">Download বাটনে ক্লিক করুন এবং ভিডিও সেভ করুন।</div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features-section" style="margin-top:36px">
+  <div class="section-label">
+    <h2>FEATURES</h2>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card">
+      <span class="feat-ico">🚫</span>
+      <div class="feat-title">No Watermark</div>
+      <div class="feat-desc">Watermark ছাড়া HD ভিডিও ডাউনলোড</div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-ico">🎵</span>
+      <div class="feat-title">MP3 Audio</div>
+      <div class="feat-desc">ভিডিও থেকে অডিও আলাদা করুন</div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-ico">⚡</span>
+      <div class="feat-title">Super Fast</div>
+      <div class="feat-desc">মাত্র কয়েক সেকেন্ডে রেজাল্ট</div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-ico">🆓</span>
+      <div class="feat-title">Totally Free</div>
+      <div class="feat-desc">কোনো সাইনআপ বা পেমেন্ট নেই</div>
+    </div>
+  </div>
+</div>
+
+<!-- DEVELOPER CARD -->
+<div class="dev-section" style="margin-top:52px">
+  <div class="section-label">
+    <h2>DEVELOPER</h2>
+    <p>BACF টিমের পক্ষ থেকে তৈরি</p>
+  </div>
+  <div class="dev-card">
+    <div class="dev-card-top">
+      <div class="dev-av-wrap">
+        <img class="dev-av" src="https://i.ibb.co.com/W4DGBvkr/1762522450036.png" alt="Ashraful Islam Apurba"
+          onerror="this.style.background='linear-gradient(135deg,#fe2c55,#25f4ee)';this.removeAttribute('src')">
+        <div class="dev-av-ring"></div>
+      </div>
+      <div class="dev-name">Ashraful Islam Apurba</div>
+      <div><span class="dev-pos">Admin — BACF</span></div>
+      <div class="dev-team" style="margin-top:6px">Bangladesh Anonymous Cyber Force</div>
+    </div>
+    <div class="dev-card-body">
+      <div class="dev-info-row">
+        <span class="dev-info-ico">✈</span>
+        <div class="dev-info-txt">Telegram: <span><a href="https://t.me/ApurbaX" target="_blank" style="color:var(--cyan);text-decoration:none">@ApurbaX</a></span></div>
+      </div>
+      <div class="dev-info-row">
+        <span class="dev-info-ico">💻</span>
+        <div class="dev-info-txt">Skill: <span>Web Development & Automation</span></div>
+      </div>
+      <div class="dev-info-row">
+        <span class="dev-info-ico">🛡</span>
+        <div class="dev-info-txt">Role: <span>Core Team Member, BACF</span></div>
+      </div>
+      <div class="dev-btns">
+        <a href="https://t.me/ApurbaX" target="_blank" class="dev-btn-link primary">✈ Contact</a>
+        <a href="https://t.me/team_bacf_officials" target="_blank" class="dev-btn-link secondary">⚡ BACF Channel</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">BACF</div>
+  <div class="footer-sub">BANGLADESH ANONYMOUS CYBER FORCE</div>
+  <a href="https://t.me/ApurbaX" target="_blank" class="footer-tg">✈ @ApurbaX</a>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Copied!</div>
+
+<script>
+/* ══════════════════════════════════
+   BACF TIKTOK DOWNLOADER
+   API: tikwm.com (free, no-watermark)
+══════════════════════════════════ */
+
+function fmtNum(n){
+  if(!n) return '0';
+  n=parseInt(n)||0;
+  if(n>=1000000) return (n/1000000).toFixed(1)+'M';
+  if(n>=1000)    return (n/1000).toFixed(1)+'K';
+  return n.toString();
+}
+
+function showToast(msg, type='pink'){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  clearTimeout(t._tid);
+  t._tid = setTimeout(()=> t.classList.remove('show'), 2800);
+}
+
+function buildHashtags(title){
+  const words = title.replace(/[^\w\s]/gi,'').split(' ')
+    .filter(w => w.length > 3)
+    .map(w => '#'+w).slice(0,5).join(' ');
+  return (words + ' #BACF #BangladeshAnonymousCyberForce #TikTok #Viral #FYP').trim();
+}
+
+function buildResultHTML(v){
+  const tags = buildHashtags(v.title || '');
+  const tagSpans = tags.split(' ').map(t => `<span class="tag">${t}</span>`).join('');
+
+  return `
+    <div class="result-video-wrap">
+      <video controls playsinline class="result-video" poster="${v.cover||''}">
+        <source src="${v.play||''}" type="video/mp4">
+      </video>
+      <div class="video-overlay-badge">HD · No Watermark</div>
+    </div>
+    <div class="result-body">
+      <div class="author-row">
+        <img class="author-av" src="${v.author?.avatar||''}" alt="${v.author?.nickname||''}"
+          onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDYiIGhlaWdodD0iNDYiIHZpZXdCb3g9IjAgMCA0NiA0NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIyMyIgY3k9IjIzIiByPSIyMyIgZmlsbD0iIzFhMTAzMCIvPjx0ZXh0IHg9IjIzIiB5PSIyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZmlsbD0iI2ZlMmM1NSI+P8K8L3RleHQ+PC9zdmc+'">
+        <div>
+          <div class="author-name">${v.author?.nickname||'Unknown'}</div>
+          <div class="author-handle">@${v.author?.unique_id||'unknown'}</div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-ico">▶</span>
+          <div class="stat-val">${fmtNum(v.play_count)}</div>
+        </div>
+        <div class="stat-box">
+          <span class="stat-ico">❤️</span>
+          <div class="stat-val">${fmtNum(v.digg_count)}</div>
+        </div>
+        <div class="stat-box">
+          <span class="stat-ico">💬</span>
+          <div class="stat-val">${fmtNum(v.comment_count)}</div>
+        </div>
+        <div class="stat-box">
+          <span class="stat-ico">↗</span>
+          <div class="stat-val">${fmtNum(v.share_count)}</div>
+        </div>
+      </div>
+
+      <div class="hashtag-box">
+        <div class="ht-label">Auto Hashtags</div>
+        <div class="ht-tags">${tagSpans}</div>
+        <button class="copy-ht-btn" id="copyHtBtn" data-tags="${tags.replace(/"/g,'&quot;')}">
+          ⎘ Copy All Hashtags
+        </button>
+      </div>
+
+      <div class="dl-row">
+        <a href="${v.play||'#'}" target="_blank" class="dl-link video">
+          ⬇ Download Video HD
+        </a>
+        ${v.wmplay ? `<a href="${v.wmplay}" target="_blank" class="dl-link nowm">⬇ Download (With Watermark)</a>` : ''}
+        ${v.music  ? `<a href="${v.music}"  target="_blank" class="dl-link audio">🎵 Download MP3 Audio</a>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+$(document).ready(function(){
+
+  // ── DOWNLOAD ──
+  $('#downloadBtn').on('click', function(){
+    const url = $('#videoUrl').val().trim();
+    if(!url){ showToast('❗ লিংক পেস্ট করুন!','pink'); return; }
+
+    $('#downloadBtn').prop('disabled',true).find('span:last').text('Downloading...');
+    $('#resultWrap').hide();
+    $('#loading').fadeIn(300);
+
+    $.ajax({
+      url: 'https://www.tikwm.com/api/?url=' + encodeURIComponent(url),
+      type: 'GET',
+      timeout: 15000,
+      success: function(res){
+        $('#loading').fadeOut(200, function(){
+          if(res.code === 0){
+            const v = res.data;
+            $('#result').html(buildResultHTML(v));
+            $('#resultWrap').fadeIn(400);
+
+            // scroll to result
+            setTimeout(()=>{
+              document.getElementById('resultWrap').scrollIntoView({behavior:'smooth',block:'start'});
+            }, 300);
+
+            showToast('✅ ভিডিও পাওয়া গেছে!','cyan');
+          } else {
+            showToast('❌ ভিডিও পাওয়া যায়নি। লিংক চেক করুন।','pink');
+          }
+          $('#downloadBtn').prop('disabled',false).find('span:last').text('Download Now');
+        });
+      },
+      error: function(){
+        $('#loading').fadeOut(200);
+        showToast('❌ সার্ভারে সমস্যা। আবার চেষ্টা করুন।','pink');
+        $('#downloadBtn').prop('disabled',false).find('span:last').text('Download Now');
+      }
+    });
+  });
+
+  // ── ENTER KEY ──
+  $('#videoUrl').on('keydown', function(e){
+    if(e.key === 'Enter') $('#downloadBtn').trigger('click');
+  });
+
+  // ── COPY HASHTAGS ──
+  $(document).on('click', '#copyHtBtn', function(){
+    const tags = $(this).data('tags');
+    if(navigator.clipboard){
+      navigator.clipboard.writeText(tags).then(()=> showToast('📋 Hashtags Copied!','cyan'));
+    } else {
+      const $t = $('<textarea>').val(tags).appendTo('body').select();
+      document.execCommand('copy');
+      $t.remove();
+      showToast('📋 Hashtags Copied!','cyan');
+    }
+  });
+
+  // ── PASTE FROM CLIPBOARD ──
+  $('#videoUrl').on('focus', function(){
+    if(navigator.clipboard?.readText){
+      navigator.clipboard.readText().then(txt=>{
+        if(txt && txt.includes('tiktok.com') && !$(this).val()){
+          $(this).val(txt);
+          showToast('📋 লিংক auto-paste হয়েছে!','cyan');
+        }
+      }).catch(()=>{});
+    }
+  });
+
+});
+</script>
+</body>
+</html>
